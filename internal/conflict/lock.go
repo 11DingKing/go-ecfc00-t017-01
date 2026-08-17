@@ -43,11 +43,12 @@ func (h requestHeap) Less(i, j int) bool {
 	return h[i].seq < h[j].seq
 }
 func (h requestHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }
-func (h *requestHeap) Push(x any)   { *h = append(*h, x.(*lockRequest)) }
+func (h *requestHeap) Push(x any) { *h = append(*h, x.(*lockRequest)) }
 func (h *requestHeap) Pop() any {
 	old := *h
-	x := old[0]
-	*h = old[1:]
+	n := len(old)
+	x := old[n-1]
+	*h = old[:n-1]
 	return x
 }
 
